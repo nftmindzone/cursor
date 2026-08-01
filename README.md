@@ -23,7 +23,7 @@ npm install
 cp .env.example .env.local
 ```
 
-Edit `.env.local` and set `TMDB_API_KEY`.
+Edit `.env.local` and set `TMDB_API_KEY` to your TMDB **API Key** or **Read Access Token**.
 
 3. Start the dev server:
 

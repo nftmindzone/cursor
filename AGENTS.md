@@ -30,7 +30,7 @@ npm run dev
 
 | Variable | Required | Notes |
 |----------|----------|-------|
-| `TMDB_API_KEY` | Yes for catalog | From themoviedb.org |
+| `TMDB_API_KEY` | Yes for catalog | v3 API key or v4 Read Access Token JWT from themoviedb.org |
 | `DATABASE_PATH` | No | Defaults to `./data/reellog.db` |
 
 See `.env.example`.

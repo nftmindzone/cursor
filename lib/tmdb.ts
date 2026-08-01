@@ -3,7 +3,7 @@ import type { TmdbMovieDetail, TmdbSearchResult } from "./types";
 const TMDB_BASE = "https://api.themoviedb.org/3";
 export const TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p";
 
-function getApiKey() {
+function getCredential() {
   const key = process.env.TMDB_API_KEY;
   if (!key) {
     throw new Error(
@@ -13,14 +13,29 @@ function getApiKey() {
   return key;
 }
 
+function isBearerToken(credential: string) {
+  return credential.startsWith("eyJ");
+}
+
 async function tmdbFetch<T>(path: string, params: Record<string, string> = {}): Promise<T> {
+  const credential = getCredential();
   const url = new URL(`${TMDB_BASE}${path}`);
-  url.searchParams.set("api_key", getApiKey());
+  const headers: HeadersInit = {
+    Accept: "application/json",
+  };
+
+  if (isBearerToken(credential)) {
+    headers.Authorization = `Bearer ${credential}`;
+  } else {
+    url.searchParams.set("api_key", credential);
+  }
+
   for (const [key, value] of Object.entries(params)) {
     url.searchParams.set(key, value);
   }
 
   const res = await fetch(url.toString(), {
+    headers,
     next: { revalidate: 3600 },
   });
 
