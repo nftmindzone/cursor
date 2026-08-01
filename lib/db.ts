@@ -6,7 +6,6 @@ import type { MovieStatus, TrackedMovie } from "./types";
 const DEFAULT_DB_PATH = path.join(process.cwd(), "data", "reellog.db");
 
 declare global {
-  // eslint-disable-next-line no-var
   var __reellogDb: Database.Database | undefined;
 }
 
