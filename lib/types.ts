@@ -1,35 +1,28 @@
-export type MovieStatus = "want" | "watching" | "watched";
-
-export type TrackedMovie = {
-  tmdb_id: number;
-  title: string;
-  year: number | null;
-  poster_path: string | null;
-  overview: string | null;
-  status: MovieStatus;
-  rating: number | null;
-  notes: string | null;
+export type Notebook = {
+  id: string;
+  user_id: string;
+  name: string;
+  created_at: string;
   updated_at: string;
 };
 
-export type TmdbSearchResult = {
-  id: number;
+export type Note = {
+  id: string;
+  user_id: string;
+  notebook_id: string | null;
   title: string;
-  overview: string;
-  poster_path: string | null;
-  release_date: string;
-  vote_average: number;
+  body: string;
+  created_at: string;
+  updated_at: string;
 };
 
-export type TmdbMovieDetail = TmdbSearchResult & {
-  runtime: number | null;
-  genres: { id: number; name: string }[];
-  backdrop_path: string | null;
-  tagline: string | null;
+export type Tag = {
+  id: string;
+  user_id: string;
+  name: string;
+  created_at: string;
 };
 
-export const STATUS_LABELS: Record<MovieStatus, string> = {
-  want: "Want to watch",
-  watching: "Watching",
-  watched: "Watched",
+export type NoteWithTags = Note & {
+  tags: Tag[];
 };
