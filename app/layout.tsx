@@ -1,26 +1,25 @@
 import type { Metadata } from "next";
-import { Figtree, Syne } from "next/font/google";
-import { SiteHeader } from "@/components/SiteHeader";
+import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 
-const syne = Syne({
-  variable: "--font-syne",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700"],
 });
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "ReelLog",
-    template: "%s · ReelLog",
+    default: "TideNote",
+    template: "%s · TideNote",
   },
-  description: "Track films you want to watch, are watching, and have watched.",
+  description: "A calm coastal studio for markdown notes, notebooks, and tags.",
 };
 
 export default function RootLayout({
@@ -30,11 +29,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${syne.variable} ${figtree.variable} antialiased`}>
-        <div className="shell">
-          <SiteHeader />
-          <main>{children}</main>
-        </div>
+      <body className={`${fraunces.variable} ${dmSans.variable} antialiased`}>
+        {children}
       </body>
     </html>
   );
